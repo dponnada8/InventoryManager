@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fitToWidth="true" fitToHeight="false"
+            hbarPolicy="NEVER"
+            style="-fx-background-color:transparent; -fx-background: transparent;">
+    <VBox spacing="20" style="-fx-padding: 0 0 20 0;">
+
+        <!-- Page header -->
+        <VBox spacing="2">
+            <Label text="Dashboard" styleClass="page-title"/>
+            <Label text="Overview of your inventory" styleClass="page-subtitle"/>
+        </VBox>
+
+        <!-- Summary cards -->
+        <HBox spacing="16" fillHeight="true">
+            <VBox fx:id="cardTotalItems"  styleClass="summary-card,card-accent-blue"  spacing="6"/>
+            <VBox fx:id="cardTotalValue"  styleClass="summary-card,card-accent-green" spacing="6"/>
+            <VBox fx:id="cardLowStock"    styleClass="summary-card,card-accent-red"   spacing="6"/>
+            <VBox fx:id="cardCategories"  styleClass="summary-card,card-accent-orange" spacing="6"/>
+        </HBox>
+
+        <!-- Charts row -->
+        <HBox spacing="16">
+            <!-- Category bar chart -->
+            <VBox styleClass="panel" HBox.hgrow="ALWAYS" spacing="4">
+                <Label text="Items by Category" styleClass="panel-title"/>
+                <BarChart fx:id="categoryChart" prefHeight="240" animated="false"
+                          legendVisible="false">
+                    <xAxis><CategoryAxis/></xAxis>
+                    <yAxis><NumberAxis/></yAxis>
+                </BarChart>
+            </VBox>
+
+            <!-- Value by category pie -->
+            <VBox styleClass="panel" prefWidth="300" spacing="4">
+                <Label text="Value by Category" styleClass="panel-title"/>
+                <PieChart fx:id="valueChart" prefHeight="240" animated="false"
+                          legendVisible="false"/>
+            </VBox>
+        </HBox>
+
+        <!-- Recent transactions -->
+        <VBox styleClass="panel" spacing="0">
+            <Label text="Recent Transactions" styleClass="panel-title"/>
+            <TableView fx:id="recentTable" prefHeight="200"
+                       style="-fx-background-color:transparent; -fx-border-color:transparent;">
+                <columns>
+                    <TableColumn fx:id="colTxTime"     text="Time"     prefWidth="130"/>
+                    <TableColumn fx:id="colTxItem"     text="Item"     prefWidth="160"/>
+                    <TableColumn fx:id="colTxAction"   text="Action"   prefWidth="120"/>
+                    <TableColumn fx:id="colTxUser"     text="User"     prefWidth="100"/>
+                    <TableColumn fx:id="colTxQtyAfter" text="Qty After" prefWidth="80"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

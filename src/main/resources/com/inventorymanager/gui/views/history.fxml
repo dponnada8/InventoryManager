@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" spacing="0">
+
+    <!-- Header -->
+    <VBox spacing="2" style="-fx-padding: 0 0 16 0;">
+        <Label text="Transaction History" styleClass="page-title"/>
+        <Label text="Full audit trail of every inventory change" styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Filter toolbar -->
+    <HBox styleClass="toolbar" spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" styleClass="search-field"
+                   promptText="Search by item name or SKU…"/>
+        <ComboBox fx:id="actionFilter" styleClass="filter-combo"
+                  promptText="All Actions" prefWidth="140"/>
+        <ComboBox fx:id="userFilter" styleClass="filter-combo"
+                  promptText="All Users" prefWidth="130"/>
+        <Label text="From:" style="-fx-text-fill:#555;"/>
+        <DatePicker fx:id="fromDate" prefWidth="140"/>
+        <Label text="To:" style="-fx-text-fill:#555;"/>
+        <DatePicker fx:id="toDate" prefWidth="140"/>
+        <Button text="Clear" styleClass="btn-secondary" onAction="#handleClear"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Export CSV" styleClass="btn-secondary" onAction="#handleExport"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colTime"    text="Timestamp"    prefWidth="150"/>
+            <TableColumn fx:id="colItem"    text="Item"         prefWidth="180"/>
+            <TableColumn fx:id="colAction"  text="Action"       prefWidth="130"/>
+            <TableColumn fx:id="colUser"    text="User"         prefWidth="100"/>
+            <TableColumn fx:id="colBefore"  text="Qty Before"   prefWidth="90"/>
+            <TableColumn fx:id="colAfter"   text="Qty After"    prefWidth="90"/>
+            <TableColumn fx:id="colDelta"   text="Change"       prefWidth="80"/>
+            <TableColumn fx:id="colNote"    text="Note"         prefWidth="160"/>
+        </columns>
+        <placeholder><Label text="No transactions match the current filters."/></placeholder>
+    </TableView>
+
+    <!-- Status bar -->
+    <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+        <Label fx:id="statusLabel" styleClass="status-text"/>
+    </HBox>
+
+</VBox>

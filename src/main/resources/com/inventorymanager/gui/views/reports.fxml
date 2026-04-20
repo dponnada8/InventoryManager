@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" spacing="0">
+
+    <!-- Header -->
+    <VBox spacing="2" style="-fx-padding: 0 0 16 0;">
+        <Label text="Reports" styleClass="page-title"/>
+        <Label text="Generate and export inventory reports" styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Report selector cards -->
+    <HBox spacing="12" style="-fx-padding: 0 0 16 0;">
+        <Button fx:id="btnInventory"   text="Inventory Summary"  prefWidth="170" prefHeight="60" styleClass="report-card"/>
+        <Button fx:id="btnLowStock"    text="Low Stock Report"   prefWidth="170" prefHeight="60" styleClass="report-card"/>
+        <Button fx:id="btnTopItems"    text="Top Items by Value" prefWidth="170" prefHeight="60" styleClass="report-card"/>
+        <Button fx:id="btnMovement"    text="Stock Movement"     prefWidth="170" prefHeight="60" styleClass="report-card"/>
+    </HBox>
+
+    <!-- Options toolbar (date range only shown for Stock Movement) -->
+    <HBox fx:id="optionsBar" styleClass="toolbar" spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="reportTitleLabel" style="-fx-font-size:13; -fx-font-weight:bold; -fx-text-fill:#1A2744;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox fx:id="dateRangeBox" spacing="8" alignment="CENTER_LEFT" visible="false" managed="false">
+            <Label text="From:" style="-fx-text-fill:#555;"/>
+            <DatePicker fx:id="fromDate" prefWidth="140"/>
+            <Label text="To:" style="-fx-text-fill:#555;"/>
+            <DatePicker fx:id="toDate" prefWidth="140"/>
+        </HBox>
+        <Button text="Export CSV" styleClass="btn-secondary" onAction="#handleExportCsv"/>
+        <Button text="Export PDF" styleClass="btn-primary"   onAction="#handleExportPdf"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <placeholder><Label text="Select a report type above to get started."/></placeholder>
+    </TableView>
+
+    <!-- Status bar -->
+    <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="16">
+        <Label fx:id="statusLabel" styleClass="status-text"/>
+    </HBox>
+
+</VBox>

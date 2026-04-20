@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" spacing="0">
+
+    <!-- Header -->
+    <VBox spacing="2" style="-fx-padding: 0 0 16 0;">
+        <Label text="User Management" styleClass="page-title"/>
+        <Label text="Manage accounts and access levels" styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Toolbar -->
+    <HBox styleClass="toolbar" spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" styleClass="search-field" promptText="Search users…"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Add User" styleClass="btn-primary" onAction="#handleAdd"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colUsername"  text="Username"   prefWidth="180"/>
+            <TableColumn fx:id="colRole"      text="Role"       prefWidth="100"/>
+            <TableColumn fx:id="colStatus"    text="Status"     prefWidth="100"/>
+            <TableColumn fx:id="colCreated"   text="Created"    prefWidth="160"/>
+            <TableColumn fx:id="colActions"   text="Actions"    prefWidth="220"/>
+        </columns>
+        <placeholder><Label text="No users found."/></placeholder>
+    </TableView>
+
+    <!-- Status bar -->
+    <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+        <Label fx:id="statusLabel" styleClass="status-text"/>
+    </HBox>
+
+</VBox>

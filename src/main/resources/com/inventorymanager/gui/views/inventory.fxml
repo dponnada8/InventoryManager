@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" spacing="0">
+
+    <!-- Page header -->
+    <VBox spacing="2" style="-fx-padding: 0 0 16 0;">
+        <Label text="Inventory" styleClass="page-title"/>
+        <Label text="Manage your products and stock levels" styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Toolbar -->
+    <HBox styleClass="toolbar" spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" styleClass="search-field"
+                   promptText="Search by name, SKU, or category…"/>
+        <ComboBox fx:id="categoryFilter" styleClass="filter-combo"
+                  promptText="All Categories" prefWidth="160"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnAdd" text="+ Add Item" styleClass="btn-primary"
+                onAction="#handleAdd"/>
+        <Button fx:id="btnEdit" text="Edit" styleClass="btn-secondary"
+                onAction="#handleEdit" disable="true"/>
+        <Button fx:id="btnDelete" text="Delete" styleClass="btn-danger"
+                onAction="#handleDelete" disable="true"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colSku"       text="SKU"       prefWidth="110"/>
+            <TableColumn fx:id="colName"      text="Name"      prefWidth="200"/>
+            <TableColumn fx:id="colCategory"  text="Category"  prefWidth="120"/>
+            <TableColumn fx:id="colSupplier"  text="Supplier"  prefWidth="120"/>
+            <TableColumn fx:id="colQty"       text="Qty"       prefWidth="70"/>
+            <TableColumn fx:id="colPrice"     text="Price"     prefWidth="80"/>
+            <TableColumn fx:id="colThreshold" text="Threshold" prefWidth="80"/>
+            <TableColumn fx:id="colStatus"    text="Status"    prefWidth="90"/>
+        </columns>
+        <placeholder><Label text="No items found."/></placeholder>
+    </TableView>
+
+    <!-- Status bar -->
+    <HBox styleClass="status-bar" spacing="16" alignment="CENTER_LEFT">
+        <Label fx:id="statusLabel" styleClass="status-text"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Import CSV" styleClass="btn-secondary" onAction="#handleImport"/>
+        <Button text="Export CSV" styleClass="btn-secondary" onAction="#handleExport"/>
+    </HBox>
+
+</VBox>

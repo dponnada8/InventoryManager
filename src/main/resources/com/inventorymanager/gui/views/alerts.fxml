@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" spacing="0">
+
+    <!-- Header -->
+    <VBox spacing="2" style="-fx-padding: 0 0 16 0;">
+        <Label text="Low Stock Alerts" styleClass="page-title"/>
+        <Label fx:id="subtitleLabel" styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Toolbar -->
+    <HBox styleClass="toolbar" spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" styleClass="search-field"
+                   promptText="Search items…"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Export CSV" styleClass="btn-secondary" onAction="#handleExport"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="table" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colSku"       text="SKU"       prefWidth="110"/>
+            <TableColumn fx:id="colName"      text="Name"      prefWidth="200"/>
+            <TableColumn fx:id="colCategory"  text="Category"  prefWidth="120"/>
+            <TableColumn fx:id="colSupplier"  text="Supplier"  prefWidth="130"/>
+            <TableColumn fx:id="colQty"       text="In Stock"  prefWidth="80"/>
+            <TableColumn fx:id="colThreshold" text="Threshold" prefWidth="80"/>
+            <TableColumn fx:id="colShortfall" text="Shortfall" prefWidth="80"/>
+            <TableColumn fx:id="colAction"    text="Quick Update" prefWidth="160"/>
+        </columns>
+        <placeholder><Label text="No items are below their reorder threshold. You're all stocked up!"/></placeholder>
+    </TableView>
+
+    <!-- Status bar -->
+    <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="16">
+        <Label fx:id="statusLabel" styleClass="status-text"/>
+    </HBox>
+
+</VBox>

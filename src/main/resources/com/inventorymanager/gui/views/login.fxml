@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           styleClass="login-root"
+           stylesheets="@../css/styles.css">
+
+    <VBox styleClass="login-card" alignment="CENTER" spacing="14"
+          maxWidth="400" maxHeight="500">
+
+        <Text text="InventoryManager" styleClass="login-title"/>
+        <Label text="Inventory Management System" styleClass="login-subtitle"/>
+
+        <Region prefHeight="10"/>
+
+        <Label text="Username" style="-fx-font-size:12px; -fx-font-weight:bold; -fx-text-fill:#444444;"
+               maxWidth="Infinity"/>
+        <TextField fx:id="usernameField" styleClass="login-field"
+                   promptText="Enter username" maxWidth="Infinity"/>
+
+        <Label text="Password" style="-fx-font-size:12px; -fx-font-weight:bold; -fx-text-fill:#444444;"
+               maxWidth="Infinity"/>
+        <PasswordField fx:id="passwordField" styleClass="login-field"
+                       promptText="Enter password" maxWidth="Infinity"/>
+
+        <Label fx:id="errorLabel" styleClass="error-label" maxWidth="Infinity"
+               wrapText="true" managed="false" visible="false"/>
+
+        <Region prefHeight="6"/>
+
+        <Button fx:id="loginButton" text="Sign In" styleClass="login-button"
+                maxWidth="Infinity" onAction="#handleLogin"
+                defaultButton="true"/>
+    </VBox>
+</StackPane>

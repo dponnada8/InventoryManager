@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            stylesheets="@../css/styles.css">
+
+    <!-- Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" prefWidth="210">
+
+            <Label text="InventoryManager" styleClass="sidebar-title"/>
+            <Label text="Inventory Management" styleClass="sidebar-subtitle"/>
+
+            <Label text="MAIN MENU" styleClass="sidebar-section"/>
+
+            <Button fx:id="btnDashboard" text="  Dashboard"
+                    styleClass="nav-button" onAction="#showDashboard"/>
+            <Button fx:id="btnInventory" text="  Inventory"
+                    styleClass="nav-button" onAction="#showInventory"/>
+
+            <Label text="MANAGEMENT" styleClass="sidebar-section"/>
+
+            <Button fx:id="btnHistory" text="  Transaction History"
+                    styleClass="nav-button" onAction="#showHistory"/>
+            <Button fx:id="btnAlerts" text="  Low Stock Alerts"
+                    styleClass="nav-button" onAction="#showAlerts"/>
+            <Button fx:id="btnReports" text="  Reports"
+                    styleClass="nav-button" onAction="#showReports"/>
+
+            <Label text="ADMIN" styleClass="sidebar-section" fx:id="adminSection"/>
+            <Button fx:id="btnUsers" text="  User Management"
+                    styleClass="nav-button" onAction="#showUsers"/>
+
+            <!-- Push user box to bottom -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox styleClass="sidebar-user-box" spacing="2">
+                <Label fx:id="usernameLabel" styleClass="sidebar-username"/>
+                <Label fx:id="roleLabel" styleClass="sidebar-role"/>
+                <Button text="Log Out" styleClass="logout-button" onAction="#handleLogout"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <!-- Content area — controllers swap children here -->
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area"/>
+    </center>
+</BorderPane>
