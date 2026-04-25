@@ -4,5 +4,4 @@ node_modules/
 package.json
 package-lock.json
 gen_spec.js
-InvenTrack_Spec_2.docx
 src/test/
